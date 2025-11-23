@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-ar-launcher',
@@ -8,9 +9,18 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ArLauncherPage implements OnInit {
 
-  constructor() { }
+  load = true;
+
+  constructor(private readonly router:Router) { }
 
   ngOnInit() {
+    setTimeout(()=>{
+      this.load = false;
+    }, 2000);
+  }
+
+  close(){
+    this.router.navigate(['/home']);
   }
 
 }

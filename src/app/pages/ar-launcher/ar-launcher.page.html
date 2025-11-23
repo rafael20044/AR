@@ -1,9 +1,16 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>ar-launcher</ion-title>
+    <ion-title>AR</ion-title>
+    <ion-button (click)="close()">Close</ion-button>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <app-launcher />
+  @if (load) {
+    <div class="spiner">
+      <ion-spinner />
+    </div>
+  }@else {
+    <app-launcher />
+  }
 </ion-content>
